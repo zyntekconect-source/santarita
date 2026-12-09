@@ -35,7 +35,7 @@ const CONFIG = {
   DEP_VISIBLE_DESKTOP: 3,
   DEP_BREAKPOINT_TABLET:  768,
   DEP_BREAKPOINT_DESKTOP: 1024,
-  TOAST_DURACAO: 3400,
+  TOAST_DURACAO: 5000,
 };
 
 /* ================================================
@@ -96,8 +96,23 @@ const State = {
   filtroPrecoMax:   5000,
   filtroDensidade:  'todas',
   filtroOrdenacao:  'padrao',
+  busca:            '',     // texto da caixa de busca do menu
   mostrandoTodos:   false,
   usuario:          null, // { nome, email } após login
+};
+
+
+/** Busca por texto (ignora acentos e maiúsculas) em título, categoria, descrição e densidade. */
+const normalizarTexto = (t) =>
+  String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+const filtrarPorBusca = (lista, termo) => {
+  const palavras = normalizarTexto(termo).split(/\s+/).filter(Boolean);
+  if (!palavras.length) return lista;
+  return lista.filter(p => {
+    const alvo = normalizarTexto([p.titulo, p.catNome, p.categoria, p.descricao, p.densidade].join(' '));
+    return palavras.every(w => alvo.includes(w));
+  });
 };
 
 /* ================================================
@@ -213,6 +228,8 @@ const API = {
     );
   }
 
+  lista = filtrarPorBusca(lista, filtros.busca);
+
   if (filtros.ordenacao === 'menor') {
     lista.sort((a, b) => a.preco - b.preco);
   }
@@ -285,6 +302,7 @@ const mostrarToast = (mensagem, tipo = 'info') => {
   setTimeout(() => {
     toast.classList.add('sair');
     toast.addEventListener('animationend', () => toast.remove());
+    setTimeout(() => toast.remove(), 600); // garantia: some mesmo sem a animação rodar
   }, CONFIG.TOAST_DURACAO);
 };
 
@@ -488,6 +506,7 @@ const renderizarVitrine = async () => {
       precoMax: precoMaxAtivo,
       densidade: State.filtroDensidade,
       ordenacao: State.filtroOrdenacao,
+      busca: State.busca,
     });
     
   } catch (err) {
@@ -501,7 +520,8 @@ const renderizarVitrine = async () => {
   const temFiltro =
     State.categoriaSelecionada !== 'todos' ||
     precoMaxAtivo !== undefined ||
-    (State.filtroDensidade && State.filtroDensidade !== 'todas');
+    (State.filtroDensidade && State.filtroDensidade !== 'todas') ||
+    !!State.busca;
   const modoInicial = !State.mostrandoTodos && !temFiltro;
 
   let lista = produtos;
@@ -514,6 +534,13 @@ const renderizarVitrine = async () => {
     }
     const tituloVitrine = document.getElementById('vitrine-titulo');
     if (tituloVitrine) tituloVitrine.textContent = destaques.length ? 'Produtos em Destaque' : 'Nossos Produtos';
+  }
+
+  // Título da vitrine durante/depois de uma busca
+  const tituloBusca = document.getElementById('vitrine-titulo');
+  if (tituloBusca) {
+    if (State.busca) tituloBusca.textContent = `Resultados para “${State.busca}”`;
+    else if (tituloBusca.textContent.startsWith('Resultados para')) tituloBusca.textContent = State.mostrandoTodos ? 'Catálogo Completo' : 'Produtos em Destaque';
   }
 
   // Limpar grid
@@ -1115,6 +1142,8 @@ window.limparFiltros = () => {
   State.filtroDensidade      = 'todas';
   State.filtroOrdenacao      = 'padrao';
   State.mostrandoTodos       = false; // voltar ao modo "destaques"
+  State.busca                = '';
+  document.querySelectorAll('.busca__input').forEach(i => { i.value = ''; });
 
   /* 2. Resetar visualmente todos os campos do DOM */
   const filtroCat       = document.getElementById('filtro-categoria');
@@ -1901,6 +1930,7 @@ document.addEventListener('DOMContentLoaded', () => {
         resultado = resultado.filter(p => p.densidade === filtros.densidade);
       }
     }
+    resultado = filtrarPorBusca(resultado, filtros.busca);
     if (filtros.ordenacao === 'menor') resultado = resultado.sort((a, b) => a.preco - b.preco);
     else if (filtros.ordenacao === 'maior') resultado = resultado.sort((a, b) => b.preco - a.preco);
     return resultado;

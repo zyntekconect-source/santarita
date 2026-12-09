@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="enhancements.css" />
+  <link rel="stylesheet" href="refinamento.css" />
   <link rel="icon" href="logo-aba.png" type="image/png" sizes="32x32">
 </head>
 <body>
@@ -68,11 +69,19 @@
       </nav>
 
       <div class="header__actions" role="toolbar" aria-label="Ações do usuário">
+
+        <!-- Busca -->
+        <form class="busca" id="busca" role="search" action="index.html" method="get">
+          <button type="button" class="action-btn busca__toggle" id="busca-toggle" aria-label="Buscar produtos" aria-expanded="false" aria-controls="busca-campo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <div class="busca__campo" id="busca-campo">
+            <svg class="busca__lupa" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="busca__input" id="busca-input" type="search" name="q" placeholder="Buscar produtos…" autocomplete="off" enterkeyhint="search" aria-label="Buscar produtos" />
+            <button type="submit" class="busca__enviar">Buscar</button>
+          </div>
+        </form>
         
-        <button class="action-btn" id="btn-favoritos" aria-label="Meus favoritos">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          <span class="badge" id="badge-favoritos" aria-live="polite">0</span>
-        </button>
         <button class="action-btn" id="btn-carrinho" aria-label="Carrinho de compras">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           <span class="badge" id="badge-carrinho" aria-live="polite">0</span>
@@ -91,6 +100,7 @@
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="hero__inner">
         <div class="hero__txt">
+          <span class="hero__eyebrow">Casa dos Colchões</span>
           <h1 class="hero__titulo" id="hero-titulo">Um colchão bem escolhido muda como você acorda amanhã.</h1>
           <p class="hero__subtitulo">
             Há mais de 15 anos, a Santa Rita fabrica e vende colchões, camas, sofás e poltronas para famílias do Maranhão — com fabricação própria, medidas sob encomenda e a orientação de quem entende de sono.
@@ -613,5 +623,6 @@
   <script src="supabase.js"></script>
   <script src="script.js"></script>
   <script src="enhancements.js"></script>
+  <script src="refinamento.js"></script>
 </body>
 </html>

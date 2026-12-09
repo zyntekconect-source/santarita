@@ -7,7 +7,7 @@
   <title>Login — Santa Rita - Casa dos Colchões</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="enhancements.css" />
   <link rel="icon" href="logo-aba.png" type="image/png" sizes="32x32">
@@ -39,16 +39,36 @@
 
       <!-- Painel visual -->
       <div class="auth-split__visual">
-        <div class="auth-visual__badge" aria-hidden="true">
-          <img src="logo-santa-rita-compact-transparente.png" alt="" width="400" >
+        <div class="auth-visual__glow" aria-hidden="true"></div>
+        <div class="auth-visual__content">
+          <span class="auth-visual__kicker">Área Exclusiva</span>
+          <div class="auth-visual__badge" aria-hidden="true">
+            <img src="logo-santa-rita-compact-transparente.png" alt="" width="340">
+          </div>
+          <div class="auth-visual__divider" aria-hidden="true"></div>
+          <h2 class="auth-visual__titulo">O sono perfeito começa aqui.</h2>
+          <p class="auth-visual__sub">Acesse sua conta e acompanhe seus pedidos, favoritos e condições especiais.</p>
+          <ul class="auth-visual__lista" role="list">
+            <li>
+              <span class="auth-visual__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              Acompanhe seus pedidos em tempo real
+            </li>
+            <li>
+              <span class="auth-visual__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              Salve seus produtos favoritos
+            </li>
+            <li>
+              <span class="auth-visual__icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              Parcelamento em até 10× sem juros
+            </li>
+          </ul>
         </div>
-        <h2 class="auth-visual__titulo">O sono perfeito começa aqui.</h2>
-        <p class="auth-visual__sub">Acesse sua conta e acompanhe seus pedidos, favoritos e muito mais.</p>
-        <ul class="auth-visual__lista" role="list">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Acompanhe seus pedidos em tempo real</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Salve seus produtos favoritos</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Parcelamento em até 10× sem juros</li>
-        </ul>
       </div>
 
       <!-- Formulário -->
@@ -58,15 +78,15 @@
             <div class="auth-form__logo">
               <img src="logo-nav.png" alt="Santa Rita - Casa dos Colchões">
             </div>
-            <h1 class="auth-form__titulo">Bem-vindo!</h1>
-            <p class="auth-form__sub">Entre na sua conta para continuar.</p>
+            <h1 class="auth-form__titulo">Bem-vindo de volta</h1>
+            <p class="auth-form__sub">Insira suas credenciais para acessar o painel.</p>
           </div>
 
           <form class="auth-form" id="form-login-page" novalidate>
             <div class="field">
               <label for="lp-email" class="field__label">E-mail</label>
               <div class="field__wrap">
-                <svg class="field__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <svg class="field__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 <input type="email" id="lp-email" class="field__input field__input--icon" placeholder="seu@email.com" autocomplete="email" required />
               </div>
             </div>
@@ -74,22 +94,28 @@
             <div class="field">
               <div class="field__label-row">
                 <label for="lp-senha" class="field__label">Senha</label>
-                
+                <a href="#" id="lp-esqueceu" class="auth-form__forgot">Esqueceu a senha?</a>
               </div>
               <div class="field__wrap">
-                <svg class="field__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <svg class="field__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 <input type="password" id="lp-senha" class="field__input field__input--icon" placeholder="••••••••" autocomplete="current-password" required />
                 <button type="button" class="field__toggle-pw" aria-label="Mostrar/ocultar senha" tabindex="-1">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
             </div>
 
             <div class="auth-form__msg" id="lp-msg" role="alert" aria-live="polite" hidden></div>
 
-            <button type="submit" class="btn btn--primario btn--full" id="lp-submit">
-              Entrar na conta
+            <button type="submit" class="btn btn--primario btn--full auth-form__submit" id="lp-submit">
+              <span>Entrar na conta</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
+
+            <div class="auth-form__secure">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Ambiente protegido com criptografia</span>
+            </div>
           </form>
 
         </div>
@@ -112,16 +138,12 @@
   <script src="script.js"></script>
   <script src="enhancements.js"></script>
   <script>
-    // Inicializar apenas o necessário para páginas de auth
     document.addEventListener('DOMContentLoaded', () => {
-      // Ano no footer
       document.querySelectorAll('.ano-footer').forEach(el => el.textContent = new Date().getFullYear());
 
-      // Iniciar header com estado de auth
       initHeaderAuth();
       initHeaderNav();
 
-      // Chips de demo
       document.querySelectorAll('.demo-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           document.getElementById('lp-email').value = chip.dataset.email;
@@ -129,129 +151,101 @@
         });
       });
 
-      // Toggle senha
-      document.querySelector('.field__toggle-pw')?.addEventListener('click', (e) => {
+      document.querySelector('.field__toggle-pw')?.addEventListener('click', () => {
         const input = document.getElementById('lp-senha');
         input.type = input.type === 'password' ? 'text' : 'password';
       });
 
       // Submit login ADMIN com Supabase
-    document.getElementById('form-login-page')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
+      document.getElementById('form-login-page')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
 
-      const email = document.getElementById('lp-email').value.trim();
-      const senha = document.getElementById('lp-senha').value;
-      const msg   = document.getElementById('lp-msg');
-      const btn   = document.getElementById('lp-submit');
+        const email = document.getElementById('lp-email').value.trim();
+        const senha = document.getElementById('lp-senha').value;
+        const msg   = document.getElementById('lp-msg');
+        const btn   = document.getElementById('lp-submit');
+        const btnLabel = btn.querySelector('span');
 
-      if (!email || !senha) {
-        exibirMensagemForm(msg, 'Preencha todos os campos.', 'erro');
-        return;
-      }
-
-      btn.textContent = 'Entrando...';
-      btn.disabled = true;
-
-      try {
-
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-          email: email,
-          password: senha
-        });
-
-        if (error) {
-          throw new Error('E-mail ou senha incorretos.');
+        if (!email || !senha) {
+          exibirMensagemForm(msg, 'Preencha todos os campos.', 'erro');
+          return;
         }
 
-        console.log('Login Supabase realizado:', data.user);
+        btnLabel.textContent = 'Entrando...';
+        btn.disabled = true;
 
-        exibirMensagemForm(
-          msg,
-          'Login realizado! Redirecionando...',
-          'sucesso'
-        );
+        try {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: senha
+          });
 
-        setTimeout(() => {
-          window.location.href = 'dashboard.html';
-        }, 1000);
+          if (error) {
+            throw new Error('E-mail ou senha incorretos.');
+          }
 
-      } catch (err) {
+          exibirMensagemForm(msg, 'Login realizado! Redirecionando...', 'sucesso');
 
-        console.error('Erro no login:', err);
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1000);
 
-        exibirMensagemForm(
-          msg,
-          err.message || 'Erro ao realizar login.',
-          'erro'
-        );
-
-        btn.textContent = 'Entrar na conta';
-        btn.disabled = false;
-      }
-    });
+        } catch (err) {
+          exibirMensagemForm(msg, err.message || 'Erro ao realizar login.', 'erro');
+          btnLabel.textContent = 'Entrar na conta';
+          btn.disabled = false;
+        }
+      });
 
       // Recuperação de senha com Supabase
-document.getElementById('lp-esqueceu')?.addEventListener('click', async (e) => {
-  e.preventDefault();
+      document.getElementById('lp-esqueceu')?.addEventListener('click', async (e) => {
+        e.preventDefault();
 
-  const emailInput = document.getElementById('lp-email');
-  const msg = document.getElementById('lp-msg');
-  const email = emailInput.value.trim();
+        const emailInput = document.getElementById('lp-email');
+        const msg = document.getElementById('lp-msg');
+        const email = emailInput.value.trim();
 
-  if (!email) {
-    exibirMensagemForm(
-      msg,
-      'Digite seu e-mail no campo acima para recuperar sua senha.',
-      'erro'
-    );
+        if (!email) {
+          exibirMensagemForm(
+            msg,
+            'Digite seu e-mail no campo acima para recuperar sua senha.',
+            'erro'
+          );
+          emailInput.focus();
+          return;
+        }
 
-    emailInput.focus();
-    return;
-  }
+        const botao = e.currentTarget;
+        const textoOriginal = botao.textContent;
 
-  const botao = e.currentTarget;
-  const textoOriginal = botao.textContent;
+        botao.textContent = 'Enviando...';
+        botao.style.pointerEvents = 'none';
 
-  botao.textContent = 'Enviando...';
-  botao.style.pointerEvents = 'none';
+        try {
+          const urlRedefinicao = new URL('redefinir-senha.html', window.location.href).href;
 
-  try {
-    const urlRedefinicao = new URL(
-      'redefinir-senha.html',
-      window.location.href
-    ).href;
+          const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+            redirectTo: urlRedefinicao
+          });
 
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(
-      email,
-      {
-        redirectTo: urlRedefinicao
-      }
-    );
+          if (error) throw error;
 
-    if (error) {
-      throw error;
-    }
-
-    exibirMensagemForm(
-      msg,
-      'Se o e-mail estiver cadastrado, você receberá as instruções para redefinir sua senha.',
-      'sucesso'
-    );
-
-  } catch (error) {
-    console.error('Erro ao recuperar senha:', error);
-
-    exibirMensagemForm(
-      msg,
-      'Não foi possível enviar o e-mail. Tente novamente.',
-      'erro'
-    );
-
-  } finally {
-    botao.textContent = textoOriginal;
-    botao.style.pointerEvents = '';
-  }
-});
+          exibirMensagemForm(
+            msg,
+            'Se o e-mail estiver cadastrado, você receberá as instruções para redefinir sua senha.',
+            'sucesso'
+          );
+        } catch (error) {
+          exibirMensagemForm(
+            msg,
+            'Não foi possível enviar o e-mail. Tente novamente.',
+            'erro'
+          );
+        } finally {
+          botao.textContent = textoOriginal;
+          botao.style.pointerEvents = '';
+        }
+      });
     });
 
     function exibirMensagemForm(el, texto, tipo) {

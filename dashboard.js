@@ -20,7 +20,7 @@ function dbToast(msg, tipo = 'info') {
   setTimeout(() => {
     el.style.cssText = 'opacity:0;transform:translateY(8px);transition:.3s ease';
     setTimeout(() => el.remove(), 350);
-  }, 3200);
+  }, 5000);
 }
 
 /* ── Aguardar script.js terminar de definir Auth/Dashboard ── */
