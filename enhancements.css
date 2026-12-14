@@ -454,3 +454,25 @@ nav {
   border-radius: 0 !important;
 }
 
+
+/* ===== HEADER COM ANIMAÇÃO DE SCROLL ===== */
+#header {
+  position: sticky !important;
+  top: 0;
+  z-index: 1000;
+  transform: translateY(0);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+#header.nav-escondido {
+  transform: translateY(-110%);
+  pointer-events: none;
+}
+
+#header.nav-visivel {
+  transform: translateY(0);
+  pointer-events: auto;
+  box-shadow: 0 4px 24px rgba(29, 35, 51, 0.12);
+}
+

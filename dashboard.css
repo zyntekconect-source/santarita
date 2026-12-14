@@ -3,19 +3,28 @@
    Visual moderno estilo Shopify Admin
    ============================================================ */
 
+/* ── Base (o painel não carrega mais o style.css da loja) ── */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--db-blue); outline-offset: 2px; }
+
 /* ── Variáveis ── */
 :root {
   --db-sidebar-w: 260px;
-  --db-sidebar-bg: #111827;
-  --db-sidebar-hover: #1f2937;
-  --db-sidebar-active: #1d4ed8;
-  --db-sidebar-text: #d1d5db;
-  --db-sidebar-text-muted: #6b7280;
+  --db-sidebar-bg: #0B1736;
+  --db-sidebar-hover: #15244A;
+  --db-sidebar-active: #143A8C;
+  --db-sidebar-text: #C9D1E3;
+  --db-sidebar-text-muted: #7E8AA8;
   --db-sidebar-border: rgba(255,255,255,.07);
   --db-topbar-h: 64px;
   --db-topbar-bg: #ffffff;
   --db-topbar-border: #e5e7eb;
-  --db-bg: #f3f4f6;
+  --db-bg: #F4F6F9;
   --db-card-bg: #ffffff;
   --db-card-shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
   --db-card-radius: 12px;
@@ -23,11 +32,11 @@
   --db-text-secondary: #6b7280;
   --db-text-muted: #9ca3af;
   --db-border: #e5e7eb;
-  --db-blue: #1d4ed8;
-  --db-blue-light: #dbeafe;
+  --db-blue: #143A8C;
+  --db-blue-light: #E6ECF8;
   --db-green: #059669;
   --db-green-light: #d1fae5;
-  --db-red: #dc2626;
+  --db-red: #E3212B;
   --db-red-light: #fee2e2;
   --db-orange: #d97706;
   --db-orange-light: #fef3c7;
@@ -173,7 +182,7 @@
   color: #ffffff;
 }
 .db-nav-item--ativo svg { opacity: 1; }
-.db-nav-item--ativo:hover { background: #1e40af; }
+.db-nav-item--ativo:hover { background: #1A47A8; }
 
 .db-sidebar__footer {
   padding: 16px 8px;
@@ -482,7 +491,7 @@
 .dash-table-filter .filtros__select:focus {
   outline: none;
   border-color: var(--db-blue);
-  box-shadow: 0 0 0 3px rgba(29,78,216,.12);
+  box-shadow: 0 0 0 3px rgba(20,58,140,.14);
 }
 
 .dash-table-wrap {
@@ -794,7 +803,7 @@
 .db-form-card .filtros__select:focus {
   outline: none;
   border-color: var(--db-blue);
-  box-shadow: 0 0 0 3px rgba(29,78,216,.12);
+  box-shadow: 0 0 0 3px rgba(20,58,140,.14);
 }
 .field__textarea {
   height: auto;
@@ -858,11 +867,11 @@
   white-space: nowrap;
 }
 .btn--primario { background: var(--db-blue); color: #fff; border-color: var(--db-blue); }
-.btn--primario:hover { background: #1e40af; border-color: #1e40af; }
+.btn--primario:hover { background: #1A47A8; border-color: #1A47A8; }
 .btn--ghost { background: transparent; color: var(--db-text-secondary); border-color: var(--db-border); }
 .btn--ghost:hover { background: var(--db-bg); color: var(--db-text-primary); }
 .btn--danger { background: var(--db-red); color: #fff; border-color: var(--db-red); }
-.btn--danger:hover { background: #b91c1c; }
+.btn--danger:hover { background: #C8161F; }
 .btn--sm { height: 36px; padding: 0 14px; font-size: .82rem; }
 
 /* ============================================================

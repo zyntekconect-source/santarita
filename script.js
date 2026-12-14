@@ -2167,44 +2167,53 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// Navbar: esconde ao descer e aparece ao subir
-function initHeaderScroll() {
-    const header = document.querySelector('.header');
 
-    if (!header) return;
 
-    let ultimaPosicao = window.scrollY;
-    const limite = 100;
-    let bloqueado = false;
+/* ===== SANTA RITA - NAV AO ROLAR ===== */
+(() => {
+    const iniciar = () => {
+        const header = document.querySelector('.header');
 
-    window.addEventListener('scroll', () => {
-        if (bloqueado) return;
+        if (!header) {
+            console.error('Header não encontrado!');
+            return;
+        }
 
-        bloqueado = true;
+        let ultimaPosicao = window.scrollY;
+        let ticking = false;
 
-        requestAnimationFrame(() => {
-            const posicaoAtual = window.scrollY;
+        function controlarHeader() {
+            const posicao = window.scrollY;
+            const menu = document.querySelector('.header__nav');
+            const menuAberto = menu?.classList.contains('aberto');
 
-            // No topo, mantém a navbar visível
-            if (posicaoAtual <= limite) {
+            if (posicao <= 100 || menuAberto) {
                 header.classList.remove('header--hidden');
-            }
-            // Rolando para baixo, esconde
-            else if (posicaoAtual > ultimaPosicao) {
+            } else if (posicao > ultimaPosicao + 8) {
                 header.classList.add('header--hidden');
-            }
-            // Rolando para cima, mostra
-            else if (posicaoAtual < ultimaPosicao) {
+            } else if (posicao < ultimaPosicao - 8) {
                 header.classList.remove('header--hidden');
             }
 
-            ultimaPosicao = posicaoAtual;
-            bloqueado = false;
-        });
-    }, { passive: true });
-}
+            ultimaPosicao = posicao;
+            ticking = false;
+        }
 
-initHeaderScroll();
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(controlarHeader);
+                ticking = true;
+            }
+        }, { passive: true });
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', iniciar);
+    } else {
+        iniciar();
+    }
+})();
+
 
 // AUTOPLAY DO CARROSSEL DE CATEGORIAS
 document.addEventListener('DOMContentLoaded', () => {

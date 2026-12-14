@@ -11,39 +11,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
 
-    /* ---- 1. Barra de progresso de leitura ---- */
-    var barra = document.createElement('div');
-    barra.id = 'sr-progress';
-    document.body.appendChild(barra);
-    function atualizarProgresso() {
-      var alt = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = alt > 0 ? (window.scrollY / alt) * 100 : 0;
-      barra.style.width = pct + '%';
-    }
-    window.addEventListener('scroll', atualizarProgresso, { passive: true });
-    atualizarProgresso();
-
-    /* ---- 2. Blobs decorativos de profundidade no topo (hero) ---- */
-    var alvoFundo = document.querySelector('.hero, .auth-split__visual, .prod-hero, .banner-topo');
-    if (alvoFundo && !alvoFundo.querySelector('.sr-blob')) {
-      ['sr-blob sr-blob--1', 'sr-blob sr-blob--2', 'sr-blob sr-blob--3'].forEach(function (cls) {
-        var b = document.createElement('div');
-        b.className = cls;
-        alvoFundo.insertBefore(b, alvoFundo.firstChild);
-      });
-    }
-
-    /* ---- 3. Parallax leve dos blobs ao rolar ---- */
-    if (!reduzMovimento) {
-      var blobs = document.querySelectorAll('.sr-blob');
-      window.addEventListener('scroll', function () {
-        var y = window.scrollY;
-        blobs.forEach(function (b, i) {
-          var vel = 0.06 + i * 0.03;
-          b.style.transform = 'translateY(' + (y * vel) + 'px)';
-        });
-      }, { passive: true });
-    }
+    /* (barra de progresso, "blobs" e parallax removidos: pesavam o visual) */
 
     /* ---- 3b. Faixa de anúncio rotativa ---- */
     var itensAnuncio = document.querySelectorAll('.anuncio-bar__item');
@@ -120,6 +88,7 @@
        um mini-chat com perguntas prontas e atalhos para WhatsApp/Instagram. */
     (function initSuporteWidget() {
       if (document.querySelector('.suporte-fab')) return; // evita duplicar
+      if (document.body.classList.contains('dash-page') || document.body.classList.contains('auth-page')) return; // não aparece no painel nem no login
 
       var NUM_WHATS = '5544998608375';
       var LINK_INSTA = 'https://instagram.com/santarita.colchoesoficial';
@@ -161,7 +130,7 @@
           '</button>' +
         '</div>' +
         '<div class="suporte-painel__corpo" id="suporte-corpo">' +
-          '<div class="suporte-painel__msg">Olá! 👋 Como podemos ajudar? Escolha uma pergunta rápida ou fale direto com a gente.</div>' +
+          '<div class="suporte-painel__msg">Olá! Como podemos ajudar? Escolha uma pergunta rápida ou fale direto com a gente.</div>' +
           '<div>' +
             '<div class="suporte-painel__grupo-titulo">Perguntas frequentes</div>' +
             '<div class="suporte-painel__opcoes">' + perguntasHtml + '</div>' +
@@ -263,3 +232,4 @@
       .forEach(function (el) { observador.observe(el); });
   });
 })();
+
