@@ -1955,12 +1955,12 @@ window.fecharDrawer = fecharDrawer;
    =================================================== */
 const CATEGORIAS_IMAGES = {
   colchao:     'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&q=70',
-  cama:        'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400&q=70',
+  cama:        'cama5.png',
   sofa:        'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=70',
-  cabeceira:   'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&q=70',
+  cabeceira:   'cabeceira.png',
   puff:        'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=70',
-  travesseiro: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=70',
-  almofada:    'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=70',
+  travesseiro: 'travesseiro.png',
+  almofada:    'almofada.png',
   poltrona:    'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=70',
 };
 
