@@ -957,3 +957,41 @@ body:has(.auth-main) > .footer { display: none; }
   .auth-form__header { text-align: center; }
   .auth-form__logo { margin: 0 auto 20px; }
 }
+
+/* ================================================================
+   AVISO DE COOKIES (cookies.js) + MAPA BLOQUEADO
+   ================================================================ */
+.cookie-banner {
+  position: fixed; left: 24px; bottom: 24px; z-index: 1500;
+  width: min(460px, calc(100vw - 32px));
+  display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 20px;
+  background: var(--branco); border: 1px solid var(--linha); border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-lg);
+  opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .3s var(--ease);
+}
+.cookie-banner.aberto { opacity: 1; transform: none; }
+.cookie-banner[hidden] { display: none; }
+.cookie-banner__txt strong { display: block; margin-bottom: 6px; font-size: 1rem; font-weight: 800; color: var(--tinta); }
+.cookie-banner__txt p { font-size: .87rem; line-height: 1.55; color: var(--texto-suave); }
+.cookie-banner__txt a { color: var(--azul); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.cookie-banner__acoes { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .cookie-banner { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 18px; }
+  .cookie-banner__acoes .btn { flex: 1 1 0; }
+}
+
+.mapa-bloqueado {
+  width: 100%; min-height: 160px; padding: 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  background: rgba(255,255,255,.06); border: 1px dashed rgba(255,255,255,.22); border-radius: var(--raio);
+  color: rgba(255,255,255,.8); font-size: .85rem; line-height: 1.45; transition: background-color .2s;
+}
+.mapa-bloqueado:hover { background: rgba(255,255,255,.1); }
+.mapa-bloqueado strong { color: var(--branco); font-size: .9rem; }
+.mapa-bloqueado[hidden] { display: none; }
+
+/* links legais no rodapé */
+.footer__legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.footer__legal a, .footer__legal button { color: rgba(255,255,255,.7); font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; }
+.footer__legal a:hover, .footer__legal button:hover { color: var(--branco); }
+.footer__mapa iframe[hidden] { display: none; }

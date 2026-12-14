@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Santa Rita - Casa dos Colchões</title>
+  <meta name="description" content="Como a Santa Rita - Casa dos Colchões trata os seus dados pessoais e usa cookies, de acordo com a LGPD." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="logo-aba.png" type="image/png" sizes="32x32">
+  <style>
+    .legal { padding-block: 56px 88px; background: var(--branco); }
+    .legal__wrap { max-width: 780px; }
+    .legal__eyebrow { display: block; margin-bottom: 12px; font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--vermelho); }
+    .legal h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; }
+    .legal__data { margin-top: 10px; color: var(--texto-muted); font-size: .9rem; }
+    .legal__intro { margin-top: 24px; font-size: 1.08rem; line-height: 1.75; color: var(--texto-suave); }
+
+    .legal__indice { margin: 36px 0 8px; padding: 22px 26px; background: var(--fundo); border: 1px solid var(--linha); border-radius: var(--raio); }
+    .legal__indice strong { display: block; margin-bottom: 10px; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-muted); }
+    .legal__indice ol { columns: 2; column-gap: 28px; padding-left: 20px; font-size: .92rem; }
+    .legal__indice li { margin-bottom: 6px; break-inside: avoid; }
+    .legal__indice a { color: var(--azul); font-weight: 600; }
+    .legal__indice a:hover { text-decoration: underline; }
+
+    .legal section { padding: 0; margin-top: 44px; scroll-margin-top: 100px; }
+    .legal h2 { font-size: 1.35rem; font-weight: 800; margin-bottom: 14px; }
+    .legal p, .legal li { color: var(--texto); line-height: 1.75; font-size: 1rem; }
+    .legal p + p { margin-top: 12px; }
+    .legal ul { margin-top: 12px; padding-left: 22px; display: grid; gap: 8px; }
+    .legal a.link { color: var(--azul); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+    .legal__tabela { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: .9rem; border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; }
+    .legal__tabela th, .legal__tabela td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linha); }
+    .legal__tabela th { background: var(--fundo); font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); }
+    .legal__tabela tr:last-child td { border-bottom: 0; }
+    .legal__tabela code { font-size: .82rem; background: var(--fundo-2); padding: 2px 6px; border-radius: 4px; }
+    .legal__tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+    .legal__tag--ess { background: var(--azul-claro); color: var(--azul); }
+    .legal__tag--opc { background: #FFF4D6; color: #8A5A00; }
+
+    .legal__caixa { margin-top: 18px; padding: 20px 22px; border-radius: var(--raio); background: var(--azul-claro); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .legal__caixa p { margin: 0; font-size: .95rem; }
+
+    @media (max-width: 640px) {
+      .legal { padding-block: 36px 64px; }
+      .legal__indice ol { columns: 1; }
+      .legal__tabela, .legal__tabela tbody, .legal__tabela tr, .legal__tabela td { display: block; width: 100%; }
+      .legal__tabela thead { display: none; }
+      .legal__tabela tr { border-bottom: 1px solid var(--linha); padding: 8px 0; }
+      .legal__tabela td { border: 0; padding: 4px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER SIMPLIFICADO ===== -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a href="index.html" class="header__logo" aria-label="Santa Rita - Casa dos Colchões, voltar à página inicial">
+        <img src="logo-nav.png" alt="Santa Rita - Casa dos Colchões" width="340" height="77" />
+      </a>
+      <a href="index.html" class="btn btn--ghost btn--sm" style="flex-shrink:0;min-height:40px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        Voltar ao site
+      </a>
+    </div>
+  </header>
+
+  <main class="legal">
+    <div class="container legal__wrap">
+      <span class="legal__eyebrow">Privacidade e cookies</span>
+      <h1>Política de Privacidade</h1>
+      <p class="legal__data">Última atualização: 14 de dezembro de 2026</p>
+
+      <p class="legal__intro">
+        Esta política explica quais dados pessoais a <strong>Santa Rita - Casa dos Colchões</strong> trata quando você usa este site,
+        para que eles servem, com quem são compartilhados e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados
+        (Lei nº 13.709/2018 — LGPD). Para navegar e ver os produtos, você não precisa criar conta nem informar dados pessoais.
+      </p>
+
+      <nav class="legal__indice" aria-label="Nesta página">
+        <strong>Nesta página</strong>
+        <ol>
+          <li><a href="#quem-somos">Quem somos</a></li>
+          <li><a href="#dados">Quais dados tratamos</a></li>
+          <li><a href="#finalidades">Para que usamos os dados</a></li>
+          <li><a href="#cookies">Cookies e armazenamento no navegador</a></li>
+          <li><a href="#compartilhamento">Com quem compartilhamos</a></li>
+          <li><a href="#prazo">Por quanto tempo guardamos</a></li>
+          <li><a href="#direitos">Seus direitos</a></li>
+          <li><a href="#seguranca">Segurança</a></li>
+          <li><a href="#alteracoes">Alterações nesta política</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ol>
+      </nav>
+
+      <section id="quem-somos">
+        <h2>1. Quem somos</h2>
+        <p>
+          O responsável (controlador) pelos dados tratados neste site é a Santa Rita - Casa dos Colchões, com endereço na
+          Av. José Madureira, 1320 – Centro, São Tomé – PR. Para qualquer assunto sobre privacidade, fale com a gente pelos
+          canais da seção <a class="link" href="#contato">Contato</a>.
+        </p>
+      </section>
+
+      <section id="dados">
+        <h2>2. Quais dados tratamos</h2>
+        <ul>
+          <li><strong>Carrinho e favoritos:</strong> os produtos que você adiciona ficam salvos apenas no seu próprio navegador. Não recebemos essas informações.</li>
+          <li><strong>Conversas pelo WhatsApp:</strong> ao clicar em um botão de WhatsApp, você é levado ao aplicativo com uma mensagem pronta. Recebemos o seu nome de perfil, número e o que você escrever, como em qualquer conversa.</li>
+          <li><strong>E-mail para novidades:</strong> se você se inscrever no formulário de novidades, usamos o e-mail informado apenas para enviar promoções e dicas da loja.</li>
+          <li><strong>Área administrativa:</strong> para a equipe da loja que acessa o painel, tratamos e-mail e senha de acesso. A senha é guardada de forma protegida pelo nosso provedor de autenticação.</li>
+          <li><strong>Dados técnicos:</strong> como em qualquer site, os servidores que entregam as páginas, fontes e imagens registram dados como endereço IP, navegador e data de acesso.</li>
+        </ul>
+      </section>
+
+      <section id="finalidades">
+        <h2>3. Para que usamos os dados</h2>
+        <ul>
+          <li>Fazer o site funcionar: mostrar o catálogo, manter o carrinho e os favoritos e lembrar a sua escolha sobre cookies.</li>
+          <li>Atender você: tirar dúvidas, fazer orçamentos, vendas, entregas e dar suporte pós-venda pelo WhatsApp.</li>
+          <li>Enviar novidades e promoções, quando você pedir. Você pode cancelar quando quiser.</li>
+          <li>Manter a segurança do site e da área administrativa.</li>
+        </ul>
+        <p>
+          Tratamos dados com base na execução de contrato ou de procedimentos anteriores a ele (orçamentos e vendas), no seu
+          consentimento (novidades e conteúdo de terceiros, como o mapa), no nosso legítimo interesse em manter o site seguro
+          e no cumprimento de obrigações legais.
+        </p>
+      </section>
+
+      <section id="cookies">
+        <h2>4. Cookies e armazenamento no navegador</h2>
+        <p>
+          Cookies e o armazenamento local (localStorage) são pequenos registros guardados no seu navegador. Nosso site não usa
+          cookies de publicidade nem de rastreamento. Usamos apenas:
+        </p>
+        <table class="legal__tabela">
+          <thead>
+            <tr><th>O quê</th><th>Para que serve</th><th>Tipo</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sr_carrinho</code>, <code>sr_favoritos</code></td>
+              <td>Guardar os produtos do seu carrinho e dos seus favoritos.</td>
+              <td><span class="legal__tag legal__tag--ess">Essencial</span></td>
+            </tr>
+            <tr>
+              <td><code>sr_consentimento</code></td>
+              <td>Lembrar se você aceitou ou não o conteúdo de terceiros.</td>
+              <td><span class="legal__tag legal__tag--ess">Essencial</span></td>
+            </tr>
+            <tr>
+              <td>Sessão do painel (<code>sb-…-auth-token</code>)</td>
+              <td>Manter a equipe da loja conectada à área administrativa. Só existe para quem faz login no painel.</td>
+              <td><span class="legal__tag legal__tag--ess">Essencial</span></td>
+            </tr>
+            <tr>
+              <td>Google Maps</td>
+              <td>Mostrar o mapa com a localização da loja no rodapé. O Google pode gravar cookies próprios.</td>
+              <td><span class="legal__tag legal__tag--opc">Opcional</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top:16px">
+          Os itens essenciais são necessários para o site funcionar e não podem ser desativados aqui, mas você pode apagá-los a
+          qualquer momento nas configurações do seu navegador. O mapa só é carregado se você aceitar.
+        </p>
+        <div class="legal__caixa">
+          <p>Quer mudar a sua escolha sobre cookies?</p>
+          <button type="button" class="btn btn--azul btn--sm" data-abrir-cookies>Preferências de cookies</button>
+        </div>
+      </section>
+
+      <section id="compartilhamento">
+        <h2>5. Com quem compartilhamos</h2>
+        <p>Não vendemos dados pessoais. Para o site funcionar, usamos serviços de terceiros, que podem receber dados técnicos de acesso:</p>
+        <ul>
+          <li><strong>Supabase</strong> — banco de dados do catálogo e login da área administrativa.</li>
+          <li><strong>Google</strong> — fontes do site (Google Fonts) e, se você aceitar, o mapa (Google Maps).</li>
+          <li><strong>jsDelivr e Unsplash</strong> — entrega de arquivos do site e de algumas imagens.</li>
+          <li><strong>Meta (WhatsApp e Instagram)</strong> — somente quando você clica para falar com a gente ou visitar nosso perfil.</li>
+        </ul>
+        <p>
+          Alguns desses serviços guardam dados em servidores fora do Brasil. Nesses casos, a transferência segue as regras da
+          LGPD. Também podemos compartilhar dados quando a lei ou uma autoridade competente exigir.
+        </p>
+      </section>
+
+      <section id="prazo">
+        <h2>6. Por quanto tempo guardamos</h2>
+        <p>
+          Guardamos os dados só pelo tempo necessário para as finalidades acima: conversas e registros de venda pelo prazo
+          exigido por lei (por exemplo, fiscal e de defesa do consumidor); o e-mail de novidades até você pedir o cancelamento;
+          e os dados do carrinho e dos favoritos ficam no seu navegador até você apagá-los.
+        </p>
+      </section>
+
+      <section id="direitos">
+        <h2>7. Seus direitos</h2>
+        <p>Pela LGPD, você pode, a qualquer momento:</p>
+        <ul>
+          <li>confirmar se tratamos seus dados e pedir acesso a eles;</li>
+          <li>corrigir dados incompletos, inexatos ou desatualizados;</li>
+          <li>pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários;</li>
+          <li>pedir a portabilidade dos dados a outro fornecedor;</li>
+          <li>saber com quem compartilhamos seus dados;</li>
+          <li>revogar o consentimento e pedir a eliminação dos dados tratados com base nele;</li>
+          <li>reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</li>
+        </ul>
+        <p>Para exercer qualquer um desses direitos, fale com a gente pelos canais abaixo.</p>
+      </section>
+
+      <section id="seguranca">
+        <h2>8. Segurança</h2>
+        <p>
+          O site usa conexão criptografada, e o acesso à área administrativa é restrito à equipe autorizada da loja. Adotamos
+          medidas razoáveis para proteger os dados, mas nenhum sistema na internet é totalmente imune a incidentes. Se algum
+          incidente relevante acontecer, avisaremos os afetados e as autoridades, como determina a lei.
+        </p>
+      </section>
+
+      <section id="alteracoes">
+        <h2>9. Alterações nesta política</h2>
+        <p>
+          Podemos atualizar esta política para acompanhar mudanças no site ou na lei. A data da última atualização fica no
+          topo desta página. Se a mudança for importante, o aviso de cookies aparecerá de novo para você.
+        </p>
+      </section>
+
+      <section id="contato">
+        <h2>10. Contato</h2>
+        <ul>
+          <li>WhatsApp e telefone: <a class="link" href="https://wa.me/5544998608375" target="_blank" rel="noopener">(44) 99860-8375</a></li>
+          <li>Endereço: Av. José Madureira, 1320 – Centro, São Tomé – PR</li>
+          <li>Atendimento: segunda a sexta, das 8h às 18h; sábado, das 8h às 12h</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER COMPACTO ===== -->
+  <footer class="footer footer--compact" role="contentinfo">
+    <div class="container footer__bottom-inner">
+      <p>&copy; <span id="ano-footer"></span> Santa Rita - Casa dos Colchões. Todos os direitos reservados.</p>
+      <nav class="footer__legal" aria-label="Informações legais">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <button type="button" data-abrir-cookies>Preferências de cookies</button>
+      </nav>
+    </div>
+  </footer>
+
+  <script>document.getElementById('ano-footer').textContent = new Date().getFullYear();</script>
+  <script src="enhancements.js"></script>
+  <script src="cookies.js"></script>
+</body>
+</html>

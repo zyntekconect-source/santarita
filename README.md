@@ -6,6 +6,7 @@ Site da loja (vitrine + página de produto) e painel administrativo, com dados n
 - `index.html` — página inicial com a vitrine
 - `produto.html?id=…` — detalhes de um produto
 - `login.html` — acesso ao painel (só administradores)
+- `politica-de-privacidade.html` — Política de Privacidade (LGPD) e cookies
 - `dashboard.html` — painel: produtos, fotos, estoque e métricas
 
 ## Arquivos
@@ -13,6 +14,7 @@ Site da loja (vitrine + página de produto) e painel administrativo, com dados n
 - `dashboard.css` — visual do painel
 - `script.js`, `enhancements.js`, `refinamento.js` — funcionamento da loja
 - `dashboard.js` — funcionamento do painel
+- `cookies.js` — aviso de cookies; só carrega o Google Maps se o visitante aceitar
 - `supabase.js` — conexão com o Supabase
 - `logo-*.png`, `logo-santa-rita-transparente.svg` — logos e ícone da aba
 

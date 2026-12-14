@@ -511,16 +511,21 @@
         </ul>
 
         <div class="footer__mapa">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d542.3834880616797!2d-52.58729932563131!3d-23.533838772897433!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1spt-BR!2sbr!4v1793836870462!5m2!1spt-BR!2sbr"
+          <iframe data-consent-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d542.3834880616797!2d-52.58729932563131!3d-23.533838772897433!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1spt-BR!2sbr!4v1793836870462!5m2!1spt-BR!2sbr"
             width="100%"
             height="220"
-            style="border:0;border-radius:6px;"
+            style="border:0;"
             allowfullscreen=""
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             title="Localização da Santa Rita - Casa dos Colchões no Google Maps"
-            aria-label="Mapa interativo com a localização da loja"
+            hidden
           ></iframe>
+          <button type="button" class="mapa-bloqueado" data-carregar-mapa>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <strong>Ver mapa da loja</strong>
+            <span>Ao clicar, o Google Maps é carregado e pode gravar cookies.</span>
+          </button>
         </div>
       </address>
     </div>
@@ -528,6 +533,10 @@
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
         <p>&copy; <span id="ano-footer"></span> Santa Rita - Casa dos Colchões. Todos os direitos reservados.</p>
+        <nav class="footer__legal" aria-label="Informações legais">
+          <a href="politica-de-privacidade.html">Política de Privacidade</a>
+          <button type="button" data-abrir-cookies>Preferências de cookies</button>
+        </nav>
         <p>Desenvolvido por <a href="https://zyntekconnect.com.br" class="dev-link" target="_blank" rel="noopener">Zyntek</a></p>
       </div>
     </div>
@@ -611,5 +620,6 @@
   <script src="script.js"></script>
   <script src="enhancements.js"></script>
   <script src="refinamento.js"></script>
+  <script src="cookies.js"></script>
 </body>
 </html>
